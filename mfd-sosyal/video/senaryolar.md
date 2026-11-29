@@ -75,7 +75,7 @@ Her senaryoda: seslendirme metni (alt yazı aynı) + ekranda ne olacağı. Veri 
 
 ---
 
-## 7. Bileşik getiri: 25 yaş vs 35 yaş
+## 7. Bileşik getiri: 25 yaş vs 35 yaş ✅ (render edildi: `ornekler/bilesik-getiri.mp4`, 31 sn)
 ~45 sn · Veri gerekmez (hesaplama kodda, varsayım ekranda yazılı: ör. aylık 200$, yıllık %8)
 
 | Süre | Seslendirme | Ekran |
