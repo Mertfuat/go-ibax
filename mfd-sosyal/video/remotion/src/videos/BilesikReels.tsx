@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Background, C, FONT} from '../theme';
 import {Character} from '../Character';
 
@@ -35,26 +35,36 @@ const GAP = AYSE_END - MEHMET_END;
 const usd = (v: number) => '$' + Math.round(v).toLocaleString('tr-TR');
 const kUsd = (v: number) => Math.round(v / 1000).toLocaleString('tr-TR') + ' bin $';
 
-// ---------- Zamanlama ----------
+// ---------- Zamanlama (ElevenLabs sesine göre, saniye -> kare) ----------
+const F = (sec: number) => Math.round(sec * 30);
 const S1 = 0; // kanca
-const S2 = 130; // kartlar
-const S3 = 330; // para kuleleri
-const S3B = 580; // grafik
-const S4 = 720; // sonuç
-export const BILESIK_REELS_FRAMES = 930;
+const S2 = F(8.1); // kartlar
+const S3 = F(22.1); // para kuleleri
+const S3B = F(28.0); // grafik
+const S4 = F(31.6); // sonuç
+export const BILESIK_REELS_FRAMES = F(39.7);
 
+// Her parça sesteki cümleyle birebir (sessizlik analiziyle ölçüldü)
 const CAPTIONS = [
-  {from: 5, to: 45, text: 'Ayşe toplam 24 bin dolar yatırdı.'},
-  {from: 45, to: 85, text: 'Mehmet 72 bin. Tam 3 katı.'},
-  {from: 85, to: 128, text: '65 yaşında kim daha zengin?'},
-  {from: S2 + 5, to: S2 + 75, text: "Ayşe 25'inde başladı. Ayda 200 dolar. 35'inde bıraktı, bir daha hiç eklemedi."},
-  {from: S2 + 75, to: S2 + 145, text: "Mehmet 35'inde başladı. 30 yıl boyunca her ay 200 dolar."},
-  {from: S2 + 145, to: S2 + 198, text: 'İkisi de yılda %8 kazanıyor.'},
-  {from: S3 + 20, to: S3 + 120, text: "Ayşe 35'inde duruyor. Parası kendi kendine büyümeye devam ediyor."},
-  {from: S3 + 120, to: S3 + 250, text: 'Mehmet her ay ekliyor, ekliyor...'},
-  {from: S3 + 250, to: S3 + 385, text: 'Ama arayı bir türlü kapatamıyor.'},
-  {from: S4 + 15, to: S4 + 110, text: '3 kat az para. 100 bin dolar daha fazla.'},
-  {from: S4 + 110, to: S4 + 205, text: 'Fark paradan değil, zamandan geliyor. Sen kaç yaşında başladın?'},
+  {from: F(0.0), to: F(2.6), text: 'Ayşe toplam 24 bin dolar yatırdı.'},
+  {from: F(2.9), to: F(4.25), text: 'Mehmet 72 bin.'},
+  {from: F(4.6), to: F(5.55), text: 'Tam 3 katı.'},
+  {from: F(5.95), to: F(7.95), text: '65 yaşında kim daha zengin?'},
+  {from: F(8.29), to: F(10.08), text: "Ayşe 25'inde başladı."},
+  {from: F(10.36), to: F(11.55), text: 'Ayda 200 dolar.'},
+  {from: F(11.97), to: F(14.58), text: "35'inde bıraktı, bir daha hiç eklemedi."},
+  {from: F(14.94), to: F(16.68), text: "Mehmet 35'inde başladı."},
+  {from: F(16.96), to: F(19.35), text: '30 yıl boyunca her ay 200 dolar.'},
+  {from: F(19.77), to: F(22.0), text: 'İkisi de yılda %8 kazanıyor.'},
+  {from: F(22.29), to: F(23.87), text: "Ayşe 35'inde duruyor."},
+  {from: F(24.12), to: F(26.45), text: 'Parası kendi kendine büyümeye devam ediyor.'},
+  {from: F(26.73), to: F(29.26), text: 'Mehmet her ay ekliyor, ekliyor...'},
+  {from: F(29.49), to: F(31.34), text: 'Ama arayı bir türlü kapatamıyor.'},
+  {from: F(31.68), to: F(32.75), text: '3 kat az para.'},
+  {from: F(33.06), to: F(34.52), text: '100 bin dolar daha fazla.'},
+  {from: F(34.78), to: F(36.12), text: 'Fark paradan değil,'},
+  {from: F(36.29), to: F(37.22), text: 'zamandan geliyor.'},
+  {from: F(37.67), to: F(39.7), text: 'Sen kaç yaşında başladın?'},
 ];
 
 // ---------- Yardımcılar ----------
@@ -91,10 +101,16 @@ const WordCaptions: React.FC = () => {
   });
   let cur = 0;
   for (let i = 0; i < words.length; i++) if (frame >= starts[i]) cur = i;
-  const CH = 4;
-  const chunk = Math.floor(cur / CH);
-  const shown = words.slice(chunk * CH, chunk * CH + CH);
-  const chunkStart = starts[chunk * CH];
+  // Parçalar: en fazla 4 kelime, kısa parça önce ("30 yıl boyunca" / "her ay 200 dolar.")
+  const n = Math.ceil(words.length / 4);
+  const base = Math.floor(words.length / n);
+  const extra = words.length % n;
+  const bounds: number[] = [0];
+  for (let k = 0; k < n; k++) bounds.push(bounds[k] + base + (k >= n - extra ? 1 : 0));
+  let chunk = 0;
+  while (cur >= bounds[chunk + 1]) chunk++;
+  const shown = words.slice(bounds[chunk], bounds[chunk + 1]);
+  const chunkStart = starts[bounds[chunk]];
   const pop = interpolate(frame, [chunkStart, chunkStart + 5], [0.85, 1], clamp);
   return (
     <div
@@ -116,10 +132,10 @@ const WordCaptions: React.FC = () => {
       }}
     >
       {shown.map((w, i) => {
-        const idx = chunk * CH + i;
+        const idx = bounds[chunk] + i;
         const active = idx === cur;
         return (
-          <span key={idx} style={{color: active ? C.gold : '#fff', display: 'inline-block', margin: '0 10px', transform: active ? 'scale(1.12)' : 'none'}}>
+          <span key={idx} style={{color: active ? C.gold : '#fff', display: 'inline-block', margin: '0 16px', transform: active ? 'scale(1.06)' : 'none'}}>
             {w}
           </span>
         );
@@ -174,10 +190,10 @@ const Name: React.FC<{children: React.ReactNode; color: string}> = ({children, c
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const inA = usePop(0, 13);
-  const inM = usePop(40, 13);
-  const q = usePop(85, 10);
+  const inM = usePop(F(2.9), 13);
+  const q = usePop(F(5.95), 10);
   const vs = usePop(20, 9);
-  const shake = frame > 85 && frame < 95 ? Math.sin(frame * 3) * 8 : 0;
+  const shake = frame > F(5.95) && frame < F(5.95) + 10 ? Math.sin(frame * 3) * 8 : 0;
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 190, left: 0, right: 0, textAlign: 'center', transform: `scale(${q}) translateX(${shake}px)`}}>
@@ -195,7 +211,7 @@ const Hook: React.FC = () => {
         <Name color={C.accent}>Ayşe</Name>
       </div>
       <div style={{position: 'absolute', top: 560, right: 0, width: 540, textAlign: 'center', transform: `translateX(${(1 - inM) * 600}px)`}}>
-        <Tag color={C.blue} delay={48} big>72 bin $</Tag>
+        <Tag color={C.blue} delay={F(2.95)} big>72 bin $</Tag>
         <div style={{display: 'flex', justifyContent: 'center', marginTop: 30}}>
           <Character who="mehmet" size={430} blinkOffset={40} />
         </div>
@@ -218,8 +234,8 @@ const Hook: React.FC = () => {
       >
         VS
       </div>
-      {frame > 50 && frame < 128 && (
-        <div style={{position: 'absolute', top: 480, right: 150, fontSize: 44, fontWeight: 900, color: C.gold, transform: `scale(${usePopInline(frame, 55)})`}}>
+      {frame > F(4.6) && frame < S2 && (
+        <div style={{position: 'absolute', top: 480, right: 150, fontSize: 44, fontWeight: 900, color: C.gold, transform: `scale(${usePopInline(frame, F(4.6))})`}}>
           3 katı!
         </div>
       )}
@@ -287,37 +303,37 @@ const Card: React.FC<{children: React.ReactNode; color: string; delay: number}> 
 
 const Info: React.FC = () => {
   const frame = useCurrentFrame();
-  const rate = usePop(145, 10);
-  const aMood = frame > 55 ? 'cool' : 'happy';
+  const rate = usePop(F(19.77) - S2, 10);
+  const aMood = frame > F(12.4) - S2 ? 'cool' : 'happy';
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 170, left: 0, width: 540}}>
         <Card color={C.accent} delay={3}>
-          <Row icon="🎂" label="Başladı" value="25 yaşında" delay={8} color="#fff" />
-          <Row icon="💵" label="Her ay" value="200 $" delay={22} color="#fff" />
-          <Row icon="⏳" label="Süre" value="10 yıl" delay={40} color={C.accent} />
+          <Row icon="🎂" label="Başladı" value="25 yaşında" delay={F(8.3) - S2} color="#fff" />
+          <Row icon="💵" label="Her ay" value="200 $" delay={F(10.36) - S2} color="#fff" />
+          <Row icon="⏳" label="Süre" value="10 yıl" delay={F(11.97) - S2} color={C.accent} />
         </Card>
         <div style={{display: 'flex', justifyContent: 'center', marginTop: 20}}>
           <Character who="ayse" size={360} mood={aMood} />
         </div>
         <Name color={C.accent}>Ayşe</Name>
-        <Timeline from={25} to={35} color={C.accent} delay={45} />
+        <Timeline from={25} to={35} color={C.accent} delay={F(12.3) - S2} />
       </div>
       <div style={{position: 'absolute', top: 170, right: 0, width: 540}}>
-        <Card color={C.blue} delay={75}>
-          <Row icon="🎂" label="Başladı" value="35 yaşında" delay={80} color="#fff" />
-          <Row icon="💵" label="Her ay" value="200 $" delay={95} color="#fff" />
-          <Row icon="⏳" label="Süre" value="30 yıl" delay={110} color={C.blue} />
+        <Card color={C.blue} delay={F(14.9) - S2}>
+          <Row icon="🎂" label="Başladı" value="35 yaşında" delay={F(15.0) - S2} color="#fff" />
+          <Row icon="💵" label="Her ay" value="200 $" delay={F(18.1) - S2} color="#fff" />
+          <Row icon="⏳" label="Süre" value="30 yıl" delay={F(16.96) - S2} color={C.blue} />
         </Card>
-        <div style={{display: 'flex', justifyContent: 'center', marginTop: 20, opacity: frame < 75 ? 0.35 : 1}}>
+        <div style={{display: 'flex', justifyContent: 'center', marginTop: 20, opacity: frame < F(14.9) - S2 ? 0.35 : 1}}>
           <Character who="mehmet" size={360} blinkOffset={40} />
         </div>
         <Name color={C.blue}>Mehmet</Name>
-        <Timeline from={35} to={65} color={C.blue} delay={115} />
+        <Timeline from={35} to={65} color={C.blue} delay={F(17.0) - S2} />
       </div>
       <div style={{position: 'absolute', top: 1270, left: 0, right: 0, textAlign: 'center'}}>
         <div style={{display: 'inline-block', transform: `scale(${rate})`}}>
-          <Tag color={C.gold} delay={145}>İkisi de yılda %8 📈</Tag>
+          <Tag color={C.gold} delay={F(19.77) - S2}>İkisi de yılda %8 📈</Tag>
         </div>
       </div>
     </AbsoluteFill>
@@ -348,7 +364,7 @@ const Tower: React.FC<{value: number; color: string; label: string}> = ({value, 
 
 const Towers: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = interpolate(frame, [15, RACE_A_END], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
+  const t = interpolate(frame, [8, RACE_A_END], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)});
   const months = Math.round(t * (END - START) * 12);
   const age = START + months / 12;
   const a = sim.ayse[months];
@@ -407,10 +423,10 @@ const path = (arr: number[], months: number) => {
 
 const Chart: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = interpolate(frame, [5, 75], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const t = interpolate(frame, [4, 52], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const months = Math.round(t * (END - START) * 12);
   const age = START + months / 12;
-  const gapP = usePop(85, 12);
+  const gapP = usePop(F(29.5) - S3B, 12);
   const yA = gy(AYSE_END);
   const yM = gy(MEHMET_END);
   return (
@@ -496,12 +512,13 @@ const Confetti: React.FC<{start: number}> = ({start}) => {
 
 const Result: React.FC = () => {
   const frame = useCurrentFrame();
-  const gap = interpolate(frame, [20, 60], [0, GAP], {...clamp, easing: Easing.out(Easing.cubic)});
-  const g = usePop(20, 10);
-  const lesson = usePop(110, 12);
+  const gap = interpolate(frame, [F(33.06) - S4, F(34.3) - S4], [0, GAP], {...clamp, easing: Easing.out(Easing.cubic)});
+  const g = usePop(4, 10);
+  const lesson = usePop(F(34.78) - S4, 12);
+  const cta = usePop(F(37.67) - S4, 10);
   return (
     <AbsoluteFill>
-      <Confetti start={15} />
+      <Confetti start={F(33.06) - S4} />
       <div style={{position: 'absolute', top: 160, left: 0, width: 540, textAlign: 'center'}}>
         <Tag color={C.accent} delay={3} big>{kUsd(AYSE_END)}</Tag>
         <div style={{display: 'flex', justifyContent: 'center', marginTop: 40}}>
@@ -528,12 +545,16 @@ const Result: React.FC = () => {
         </div>
         <div style={{fontSize: 22, color: C.muted, marginTop: 20}}>Yıllık %8, aylık bileşik. Enflasyon ve vergi hariç, temsilidir. YTD.</div>
       </div>
+      <div style={{position: 'absolute', top: 1290, left: 0, right: 0, textAlign: 'center', transform: `scale(${cta})`}}>
+        <Tag color={C.gold} delay={F(37.67) - S4}>Yoruma yaz 👇</Tag>
+      </div>
     </AbsoluteFill>
   );
 };
 
 export const BilesikReels: React.FC = () => (
   <Background>
+    <Audio src={staticFile('bilesik-ses.mp3')} />
     <Sequence from={S1} durationInFrames={S2 - S1}>
       <Zoom dur={S2 - S1}><Hook /></Zoom>
     </Sequence>
