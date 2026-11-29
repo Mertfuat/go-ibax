@@ -553,56 +553,59 @@ const Result: React.FC = () => {
 };
 
 
-// ---------- Efektler (mutlak kare, dosya, ses seviyesi) ----------
-type Sfx = {f: number; src: string; v: number};
+// ---------- Efektler (mutlak kare, dosya, ses seviyesi, süre) ----------
+// Dosyalar public/sfx: pop, swoosh, whoosh, click, click2, notify, riser, typing
+type Sfx = {f: number; src: string; v: number; d: number};
+const RISER = 56; // riser 1,88 sn, sonunda zirve yapıyor
 const SFX: Sfx[] = (() => {
   const L: Sfx[] = [];
-  const add = (f: number, src: string, v = 0.4) => L.push({f: Math.max(0, Math.round(f)), src, v});
+  const add = (f: number, src: string, v = 0.4, d = 60) => L.push({f: Math.max(0, Math.round(f)), src, v, d});
   // Kanca
-  add(0, 'whoosh', 0.45);
-  add(9, 'pop', 0.5); // 24 bin $
-  add(21, 'boom', 0.35); // VS
-  add(F(2.9), 'whoosh', 0.45); // Mehmet girer
-  add(F(2.95) + 1, 'pop', 0.5); // 72 bin $
-  add(F(4.6) + 1, 'pop', 0.55); // 3 katı!
-  add(F(5.95), 'boom', 0.55); // soru
+  add(0, 'swoosh', 0.5); // Ayşe kayarak girer
+  add(8, 'pop', 0.45); // 24 bin $
+  add(19, 'whoosh', 0.45); // VS
+  add(F(2.9), 'swoosh', 0.5); // Mehmet girer
+  add(F(2.95), 'pop', 0.45); // 72 bin $
+  add(F(4.6), 'pop', 0.5); // 3 katı!
+  add(F(5.95) - RISER, 'riser', 0.35, RISER + 4); // soruya gerilim
+  add(F(5.95), 'pop', 0.6); // soru
   // Kartlar
-  add(S2, 'whoosh', 0.35);
-  add(S2 + 4, 'pop', 0.35); // Ayşe kartı
-  add(F(8.3) + 1, 'click', 0.45);
-  add(F(10.36) + 1, 'coin', 0.35); // 200 $
-  add(F(11.97) + 1, 'click', 0.45);
-  add(F(12.4), 'ding', 0.25); // gözlük
-  add(F(14.9) + 1, 'pop', 0.4); // Mehmet kartı
-  add(F(15.0) + 2, 'click', 0.45);
-  add(F(16.96) + 1, 'click', 0.45);
-  add(F(18.1) + 1, 'coin', 0.35); // 200 $
-  add(F(19.77) + 1, 'ding', 0.4); // %8
-  // Para kuleleri
-  add(S3, 'whoosh', 0.4);
+  add(S2, 'whoosh', 0.4);
+  add(S2 + 3, 'pop', 0.35); // Ayşe kartı
+  add(F(8.3), 'click', 0.5);
+  add(F(10.36), 'click', 0.5);
+  add(F(11.97), 'click', 0.5);
+  add(F(12.4), 'swoosh', 0.3); // gözlük takılır
+  add(F(14.9), 'pop', 0.4); // Mehmet kartı
+  add(F(15.0) + 2, 'click', 0.5);
+  add(F(16.96), 'click', 0.5);
+  add(F(18.1), 'click', 0.5);
+  add(F(19.77), 'notify', 0.35, 50); // %8
+  // Para kuleleri: sayaç akarken klavye dokusu, "ekliyor" kısmında +200$ tıkları
+  add(S3, 'whoosh', 0.45);
+  add(S3 + 8, 'typing', 0.16, S3B - S3 - 18);
   for (let lf = 54; lf < S3B - S3; lf += 18) {
-    const loud = S3 + lf >= F(26.73);
-    add(S3 + lf, loud ? 'coin' : 'tick', loud ? 0.3 : 0.18); // +200$
+    if (S3 + lf >= F(26.73)) add(S3 + lf, 'click2', 0.4, 15);
   }
   // Grafik
   add(S3B, 'whoosh', 0.45);
-  add(F(29.5) + 1, 'boom', 0.5); // fark kapanmıyor
+  add(F(29.5), 'pop', 0.45); // fark kapanmıyor
+  add(S4 - RISER, 'riser', 0.4, RISER + 4); // sonuca gerilim
   // Sonuç
-  add(S4, 'whoosh', 0.45);
-  add(S4 + 4, 'pop', 0.5);
-  add(S4 + 9, 'pop', 0.5);
-  add(S4 + 5, 'ding', 0.3); // taç
-  for (let f = F(33.06); f < F(34.3); f += 3) add(f, 'tick', 0.2); // sayaç
-  add(F(34.3), 'chaching', 0.55); // +102 bin $ + konfeti
-  add(F(34.78) + 1, 'pop', 0.4);
-  add(F(37.67) + 1, 'pop', 0.55); // Yoruma yaz
+  add(S4, 'swoosh', 0.55);
+  add(S4 + 3, 'pop', 0.45);
+  add(S4 + 8, 'pop', 0.45);
+  add(F(33.06), 'typing', 0.3, F(34.3) - F(33.06)); // +102 bin $ sayarken
+  add(F(34.3), 'notify', 0.45, 60); // rakam oturur, konfeti
+  add(F(34.78), 'swoosh', 0.3); // ders cümlesi
+  add(F(37.67), 'pop', 0.55); // Yoruma yaz
   return L;
 })();
 
 const SfxTrack: React.FC = () => (
   <>
     {SFX.map((x, i) => (
-      <Sequence key={i} from={x.f} durationInFrames={45}>
+      <Sequence key={i} from={x.f} durationInFrames={x.d}>
         <Audio src={staticFile(`sfx/${x.src}.wav`)} volume={x.v} />
       </Sequence>
     ))}
