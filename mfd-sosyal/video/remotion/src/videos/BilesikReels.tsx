@@ -552,9 +552,67 @@ const Result: React.FC = () => {
   );
 };
 
+
+// ---------- Efektler (mutlak kare, dosya, ses seviyesi) ----------
+type Sfx = {f: number; src: string; v: number};
+const SFX: Sfx[] = (() => {
+  const L: Sfx[] = [];
+  const add = (f: number, src: string, v = 0.4) => L.push({f: Math.max(0, Math.round(f)), src, v});
+  // Kanca
+  add(0, 'whoosh', 0.45);
+  add(9, 'pop', 0.5); // 24 bin $
+  add(21, 'boom', 0.35); // VS
+  add(F(2.9), 'whoosh', 0.45); // Mehmet girer
+  add(F(2.95) + 1, 'pop', 0.5); // 72 bin $
+  add(F(4.6) + 1, 'pop', 0.55); // 3 katı!
+  add(F(5.95), 'boom', 0.55); // soru
+  // Kartlar
+  add(S2, 'whoosh', 0.35);
+  add(S2 + 4, 'pop', 0.35); // Ayşe kartı
+  add(F(8.3) + 1, 'click', 0.45);
+  add(F(10.36) + 1, 'coin', 0.35); // 200 $
+  add(F(11.97) + 1, 'click', 0.45);
+  add(F(12.4), 'ding', 0.25); // gözlük
+  add(F(14.9) + 1, 'pop', 0.4); // Mehmet kartı
+  add(F(15.0) + 2, 'click', 0.45);
+  add(F(16.96) + 1, 'click', 0.45);
+  add(F(18.1) + 1, 'coin', 0.35); // 200 $
+  add(F(19.77) + 1, 'ding', 0.4); // %8
+  // Para kuleleri
+  add(S3, 'whoosh', 0.4);
+  for (let lf = 54; lf < S3B - S3; lf += 18) {
+    const loud = S3 + lf >= F(26.73);
+    add(S3 + lf, loud ? 'coin' : 'tick', loud ? 0.3 : 0.18); // +200$
+  }
+  // Grafik
+  add(S3B, 'whoosh', 0.45);
+  add(F(29.5) + 1, 'boom', 0.5); // fark kapanmıyor
+  // Sonuç
+  add(S4, 'whoosh', 0.45);
+  add(S4 + 4, 'pop', 0.5);
+  add(S4 + 9, 'pop', 0.5);
+  add(S4 + 5, 'ding', 0.3); // taç
+  for (let f = F(33.06); f < F(34.3); f += 3) add(f, 'tick', 0.2); // sayaç
+  add(F(34.3), 'chaching', 0.55); // +102 bin $ + konfeti
+  add(F(34.78) + 1, 'pop', 0.4);
+  add(F(37.67) + 1, 'pop', 0.55); // Yoruma yaz
+  return L;
+})();
+
+const SfxTrack: React.FC = () => (
+  <>
+    {SFX.map((x, i) => (
+      <Sequence key={i} from={x.f} durationInFrames={45}>
+        <Audio src={staticFile(`sfx/${x.src}.wav`)} volume={x.v} />
+      </Sequence>
+    ))}
+  </>
+);
+
 export const BilesikReels: React.FC = () => (
   <Background>
     <Audio src={staticFile('bilesik-ses.mp3')} />
+    <SfxTrack />
     <Sequence from={S1} durationInFrames={S2 - S1}>
       <Zoom dur={S2 - S1}><Hook /></Zoom>
     </Sequence>
