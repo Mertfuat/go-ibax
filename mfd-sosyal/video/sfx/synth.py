@@ -100,7 +100,36 @@ def tick():
     return [math.sin(2 * math.pi * 1800 * i / SR) * math.exp(-i / SR * 400) for i in range(n(0.04))]
 
 
-for name, fn in [('pop', pop), ('click', click), ('whoosh', whoosh), ('ding', ding), ('coin', coin),
-                 ('chaching', chaching), ('boom', boom), ('tick', tick)]:
-    save(name, fn())
-    print('ok', name)
+def shock():
+    # dramatik "dun... DUN": iki alçalan bas vuruşu + metalik çınlama
+    def hit(f0, f1, dur, amp):
+        out, ph = [], 0.0
+        for i in range(n(dur)):
+            t = i / SR
+            f = f1 + (f0 - f1) * math.exp(-t * 6)
+            ph += 2 * math.pi * f / SR
+            env = min(1, t * 900) * math.exp(-t * 3.2)
+            s = math.sin(ph) + 0.35 * math.sin(2 * ph) + 0.15 * math.sin(3.01 * ph)
+            out.append(s * env * amp + random.uniform(-1, 1) * math.exp(-t * 60) * 0.25 * amp)
+        return out
+    a = hit(140, 70, 0.32, 0.7)
+    b = hit(110, 45, 1.3, 1.0)
+    ring = bell([(880, 0.25), (1310, 0.12)], 1.3, 3.0)
+    b = [x + (ring[i] if i < len(ring) else 0) for i, x in enumerate(b)]
+    return a + b
+
+
+ALL = {'pop': pop, 'click': click, 'whoosh': whoosh, 'ding': ding, 'coin': coin,
+       'chaching': chaching, 'boom': boom, 'tick': tick, 'shock': shock}
+
+if __name__ == '__main__':
+    import sys
+    # Sadece istenen sesleri üret: python3 synth.py shock
+    # (public/sfx içindeki gerçek kayıtların üzerine yazmamak için argümansız çalışmaz)
+    names = sys.argv[1:]
+    if not names:
+        print('Kullanım: python3 synth.py <ses> ...  Seçenekler:', ', '.join(ALL))
+        sys.exit(1)
+    for name in names:
+        save(name, ALL[name]())
+        print('ok', name)

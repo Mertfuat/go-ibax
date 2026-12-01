@@ -18,7 +18,8 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 - Üstte ilerleme çubuğu, ortada üstte @Mfdyatirim.
 - Her 2-3 saniyede ekranda bir değişim; vurucu anlarda sarsıntı veya damga.
 - Temsili veri her zaman ekranda "temsili" diye etiketlenir.
-- Efektler (`remotion/public/sfx`): pop, swoosh, whoosh, click, click2, notify, riser, typing.
+- Efektler (`remotion/public/sfx`): pop, swoosh, whoosh, click, click2, notify, riser, typing (Mert) + shock (sentez, `sfx/synth.py shock`).
+- Kredi kartı görseli: `remotion/src/CreditCard.tsx` (markasız).
 
 ## Yapılan videolar
 
@@ -28,5 +29,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | Kaybetmenin matematiği | `remotion/src/videos/KayipMatematigi.tsx` | `ornekler/kayip-matematigi.mp4` |
 | Nasdaq 23/5 | `remotion/src/videos/Nasdaq23.tsx` | `ornekler/nasdaq-23-saat.mp4` |
 | BİST yukarı yönlü devre kesici | `remotion/src/videos/DevreKesici.tsx` | `ornekler/devre-kesici.mp4` |
+| Kredi kartı asgari ödeme (%72) | `remotion/src/videos/KrediKarti.tsx` | `ornekler/kredi-karti.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).

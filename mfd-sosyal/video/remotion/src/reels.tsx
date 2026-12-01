@@ -40,7 +40,7 @@ export const WordCaptions: React.FC<{lines: CaptionLine[]; spoken?: Record<strin
   const line = lines.find((l) => frame >= l.from && frame < l.to);
   if (!line) return null;
   const words = line.text.split(' ');
-  const weights = words.map((w) => (spoken[w.replace(/[.,?!]/g, '')] ?? w).length + 2);
+  const weights = words.map((w) => (spoken[w.replace(/[.,?!]+$/, '')] ?? w).length + 2);
   const total = weights.reduce((a, b) => a + b, 0);
   const span = line.to - line.from;
   let acc = 0;
