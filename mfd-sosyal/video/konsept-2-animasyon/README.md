@@ -8,6 +8,7 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 2. Ses: Mert ElevenLabs'te seslendirip mp3'ü gönderir.
 3. Senkron: sessizlik ve hece hızı analiziyle her cümlenin zamanı bulunur, animasyonlar cümlelere bağlanır.
 4. Video: sahneler, kelime kelime alt yazı, efekt sesleri, render, -14 LUFS normalizasyon.
+5. Paylaşım metinleri: her video teslim edilirken X metni + ilk yanıt ve Instagram metni (hashtag'li) birlikte verilir, `ornekler/<video>.md` dosyasına kaydedilir.
 
 ## Stil
 
