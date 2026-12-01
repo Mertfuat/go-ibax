@@ -27,5 +27,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | Ayşe vs Mehmet (bileşik getiri) | `remotion/src/videos/BilesikReels.tsx` | `ornekler/bilesik-reels-efektli.mp4` |
 | Kaybetmenin matematiği | `remotion/src/videos/KayipMatematigi.tsx` | `ornekler/kayip-matematigi.mp4` |
 | Nasdaq 23/5 | `remotion/src/videos/Nasdaq23.tsx` | `ornekler/nasdaq-23-saat.mp4` |
+| BİST yukarı yönlü devre kesici | `remotion/src/videos/DevreKesici.tsx` | `ornekler/devre-kesici.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).

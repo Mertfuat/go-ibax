@@ -5,6 +5,7 @@ import {BilesikGetiri, BILESIK_FRAMES} from './videos/BilesikGetiri';
 import {BilesikReels, BILESIK_REELS_FRAMES} from './videos/BilesikReels';
 import {KayipMatematigi, KAYIP_FRAMES} from './videos/KayipMatematigi';
 import {Nasdaq23, NASDAQ_FRAMES} from './videos/Nasdaq23';
+import {DevreKesici, DEVRE_FRAMES} from './videos/DevreKesici';
 
 export const Root: React.FC = () => (
   <>
@@ -44,6 +45,14 @@ export const Root: React.FC = () => (
       id="Nasdaq23"
       component={Nasdaq23}
       durationInFrames={NASDAQ_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="DevreKesici"
+      component={DevreKesici}
+      durationInFrames={DEVRE_FRAMES}
       fps={30}
       width={1080}
       height={1920}
