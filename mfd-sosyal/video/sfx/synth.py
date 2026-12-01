@@ -119,8 +119,25 @@ def shock():
     return a + b
 
 
+def tring(f0):
+    # parlak "trink": hızlı atak, iki parlak üst ton, kısa ışıltı
+    def make():
+        out = []
+        for i in range(n(0.7)):
+            t = i / SR
+            env = min(1, t * 3000) * math.exp(-t * 6)
+            s = (math.sin(2 * math.pi * f0 * t) + 0.5 * math.sin(2 * math.pi * f0 * 2 * t) * math.exp(-t * 10)
+                 + 0.3 * math.sin(2 * math.pi * f0 * 3.01 * t) * math.exp(-t * 18))
+            sparkle = math.sin(2 * math.pi * f0 * 4.2 * t) * math.exp(-t * 40) * 0.25
+            out.append((s + sparkle) * env)
+        return out
+    return make
+
+
 ALL = {'pop': pop, 'click': click, 'whoosh': whoosh, 'ding': ding, 'coin': coin,
-       'chaching': chaching, 'boom': boom, 'tick': tick, 'shock': shock}
+       'chaching': chaching, 'boom': boom, 'tick': tick, 'shock': shock,
+       # yükselen gam: do-re-mi-sol-do
+       'tring1': tring(1047)(), 'tring2': tring(1175)(), 'tring3': tring(1319)(), 'tring4': tring(1568)(), 'tring5': tring(2093)()}
 
 if __name__ == '__main__':
     import sys
@@ -131,5 +148,6 @@ if __name__ == '__main__':
         print('Kullanım: python3 synth.py <ses> ...  Seçenekler:', ', '.join(ALL))
         sys.exit(1)
     for name in names:
-        save(name, ALL[name]())
+        v = ALL[name]
+        save(name, v() if callable(v) else v)
         print('ok', name)
