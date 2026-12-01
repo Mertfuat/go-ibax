@@ -10,6 +10,8 @@
 | `04-sablonlar.md` | Haber/bilanço/veri yorumlama kalıpları (boşlukları doldur, at) |
 | `05-fikir-havuzu.md` | İleride yazılacak 60+ konu |
 | `06-claude-prompt.md` | Haftalık yeni post üretmek için Claude'a yapıştıracağın hazır prompt |
-| `video/` | Yüzsüz anlatım videoları: rehber, 7 senaryo, Remotion kod altyapısı, örnek video |
+| `video/konsept-1-konusmali/` | Yüzün göründüğü konuşmalı videolar: akış ve edit stili |
+| `video/konsept-2-animasyon/` | Animasyonlu, seslendirmeli videolar: akış, stil, yapılan videolar |
+| `video/` | Ortak araçlar (Remotion, HyperFrames), senaryolar, örnek çıktılar |
 
 Kullanım: Haftada bir `06-claude-prompt.md` ile o haftanın gündemine göre taslak üret, `01` deki listeden geçir, kendi ağzınla 1-2 kelime değiştir, at.

@@ -1,0 +1,31 @@
+# Konsept 2: Animasyonlu, seslendirmeli videolar (yüz yok)
+
+Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs ile yapılıyor.
+
+## Akış
+
+1. Metin: Claude yazar, Mert onaylar. Kısa cümleler, ilk 3 saniyede kanca, sonda yorum/paylaşım çağrısı.
+2. Ses: Mert ElevenLabs'te seslendirip mp3'ü gönderir.
+3. Senkron: sessizlik ve hece hızı analiziyle her cümlenin zamanı bulunur, animasyonlar cümlelere bağlanır.
+4. Video: sahneler, kelime kelime alt yazı, efekt sesleri, render, -14 LUFS normalizasyon.
+
+## Stil
+
+- Dikey 1080x1920, 30-55 sn.
+- Koyu arka plan, hareketli ızgara; yeşil (#3ddc84), kırmızı (#ff5a5f), altın (#f5c451), mavi (#4da3ff) vurgular; Inter font.
+- Tekrar eden karakterler: Ayşe (yeşil) ve Mehmet (mavi).
+- Alt yazı: 3-4 kelimelik parçalar, konuşulan kelime sarı ve büyük, içerik alt kenara taşmaz.
+- Üstte ilerleme çubuğu, ortada üstte @Mfdyatirim.
+- Her 2-3 saniyede ekranda bir değişim; vurucu anlarda sarsıntı veya damga.
+- Temsili veri her zaman ekranda "temsili" diye etiketlenir.
+- Efektler (`remotion/public/sfx`): pop, swoosh, whoosh, click, click2, notify, riser, typing.
+
+## Yapılan videolar
+
+| Video | Kaynak kod | Çıktı |
+|---|---|---|
+| Ayşe vs Mehmet (bileşik getiri) | `remotion/src/videos/BilesikReels.tsx` | `ornekler/bilesik-reels-efektli.mp4` |
+| Kaybetmenin matematiği | `remotion/src/videos/KayipMatematigi.tsx` | `ornekler/kayip-matematigi.mp4` |
+| Nasdaq 23/5 | `remotion/src/videos/Nasdaq23.tsx` | `ornekler/nasdaq-23-saat.mp4` |
+
+Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).
