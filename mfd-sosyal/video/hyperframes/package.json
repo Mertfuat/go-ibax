@@ -1,0 +1,11 @@
+{
+  "name": "mfd-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hf": "hyperframes"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.4"
+  }
+}
