@@ -8,6 +8,7 @@ import {Nasdaq23, NASDAQ_FRAMES} from './videos/Nasdaq23';
 import {DevreKesici, DEVRE_FRAMES} from './videos/DevreKesici';
 import {KrediKarti, KART_FRAMES} from './videos/KrediKarti';
 import {Karsilastirma, KARSI_FRAMES} from './videos/Karsilastirma';
+import {Buffett, BUFFETT_FRAMES} from './videos/Buffett';
 
 export const Root: React.FC = () => (
   <>
@@ -71,6 +72,14 @@ export const Root: React.FC = () => (
       id="Karsilastirma"
       component={Karsilastirma}
       durationInFrames={KARSI_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Buffett"
+      component={Buffett}
+      durationInFrames={BUFFETT_FRAMES}
       fps={30}
       width={1080}
       height={1920}
