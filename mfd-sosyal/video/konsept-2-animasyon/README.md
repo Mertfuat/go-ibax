@@ -32,6 +32,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | BİST yukarı yönlü devre kesici | `remotion/src/videos/DevreKesici.tsx` | `ornekler/devre-kesici.mp4` |
 | Kredi kartı asgari ödeme (%72) | `remotion/src/videos/KrediKarti.tsx` | `ornekler/kredi-karti.mp4` |
 | 2020de 100 bin TL karşılaştırma | `remotion/src/videos/Karsilastirma.tsx` | `ornekler/2020-karsilastirma.mp4` |
-| Warren Buffett anma (sakin ton) | `remotion/src/videos/Buffett.tsx` | `ornekler/buffett-taslak.mp4` (fotoğraf bekleniyor) |
+| Warren Buffett anma (sakin ton) | `remotion/src/videos/Buffett.tsx` | `ornekler/buffett.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).

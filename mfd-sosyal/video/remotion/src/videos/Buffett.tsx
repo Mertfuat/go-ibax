@@ -9,7 +9,7 @@ import {CaptionLine, F, ProgressBar, SfxTrack, WordCaptions, clamp, sfxBuilder, 
   servetinin %99'undan fazlasını bağışlama sözü, 66+ milyar $ bağış.
   Ses: public/buffett-ses.mp3. Fotoğraf: public/buffett.jpg (HAS_PHOTO true olunca kullanılır).
 */
-export const HAS_PHOTO = false;
+export const HAS_PHOTO = true;
 export const PHOTO_CREDIT = '';
 
 const GOLD = '#d9b26a';
@@ -104,7 +104,7 @@ const CalmBackground: React.FC<{children: React.ReactNode}> = ({children}) => (
 const Portrait: React.FC<{size: number; zoom?: number}> = ({size, zoom = 1}) => (
   <div style={{width: size, height: size * 1.2, borderRadius: 28, overflow: 'hidden', border: `3px solid ${GOLD}66`, boxShadow: '0 40px 100px rgba(0,0,0,0.7)', background: '#1a1a1c'}}>
     {HAS_PHOTO ? (
-      <Img src={staticFile('buffett.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.05)', transform: `scale(${zoom})`}} />
+      <Img src={staticFile('buffett.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(0.3) contrast(1.05)', objectPosition: '50% 20%', transform: `scale(${zoom})`}} />
     ) : (
       <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.32, fontWeight: 900, color: `${GOLD}aa`, letterSpacing: -4}}>WB</div>
     )}
