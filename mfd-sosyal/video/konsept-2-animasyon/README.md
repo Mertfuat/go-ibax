@@ -33,5 +33,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | Kredi kartı asgari ödeme (%72) | `remotion/src/videos/KrediKarti.tsx` | `ornekler/kredi-karti.mp4` |
 | 2020de 100 bin TL karşılaştırma | `remotion/src/videos/Karsilastirma.tsx` | `ornekler/2020-karsilastirma.mp4` |
 | Warren Buffett anma (sakin ton) | `remotion/src/videos/Buffett.tsx` | `ornekler/buffett.mp4` |
+| Fon krizi ve likidite | `remotion/src/videos/FonKrizi.tsx` | `ornekler/fon-krizi.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).

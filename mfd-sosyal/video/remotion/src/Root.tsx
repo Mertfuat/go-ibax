@@ -9,6 +9,7 @@ import {DevreKesici, DEVRE_FRAMES} from './videos/DevreKesici';
 import {KrediKarti, KART_FRAMES} from './videos/KrediKarti';
 import {Karsilastirma, KARSI_FRAMES} from './videos/Karsilastirma';
 import {Buffett, BUFFETT_FRAMES} from './videos/Buffett';
+import {FonKrizi, FON_FRAMES} from './videos/FonKrizi';
 
 export const Root: React.FC = () => (
   <>
@@ -80,6 +81,14 @@ export const Root: React.FC = () => (
       id="Buffett"
       component={Buffett}
       durationInFrames={BUFFETT_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="FonKrizi"
+      component={FonKrizi}
+      durationInFrames={FON_FRAMES}
       fps={30}
       width={1080}
       height={1920}
