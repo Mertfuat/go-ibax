@@ -34,5 +34,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | 2020de 100 bin TL karşılaştırma | `remotion/src/videos/Karsilastirma.tsx` | `ornekler/2020-karsilastirma.mp4` |
 | Warren Buffett anma (sakin ton) | `remotion/src/videos/Buffett.tsx` | `ornekler/buffett.mp4` |
 | Fon krizi ve likidite | `remotion/src/videos/FonKrizi.tsx` | `ornekler/fon-krizi.mp4` |
+| Asgari ücret TL/dolar/altın | `remotion/src/videos/AsgariUcret.tsx` | `ornekler/asgari-ucret.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).

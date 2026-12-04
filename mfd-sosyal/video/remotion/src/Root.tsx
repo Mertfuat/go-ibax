@@ -10,6 +10,7 @@ import {KrediKarti, KART_FRAMES} from './videos/KrediKarti';
 import {Karsilastirma, KARSI_FRAMES} from './videos/Karsilastirma';
 import {Buffett, BUFFETT_FRAMES} from './videos/Buffett';
 import {FonKrizi, FON_FRAMES} from './videos/FonKrizi';
+import {AsgariUcret, ASGARI_FRAMES} from './videos/AsgariUcret';
 
 export const Root: React.FC = () => (
   <>
@@ -89,6 +90,14 @@ export const Root: React.FC = () => (
       id="FonKrizi"
       component={FonKrizi}
       durationInFrames={FON_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="AsgariUcret"
+      component={AsgariUcret}
+      durationInFrames={ASGARI_FRAMES}
       fps={30}
       width={1080}
       height={1920}
