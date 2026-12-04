@@ -339,6 +339,7 @@ const Ask: React.FC = () => {
   const m = usePop(T.feel - S6, 12);
   const w = usePop(T.write - S6, 10);
   const opts = ['%25', '%30', '%35', '%40+'];
+  const optPops = opts.map((_, i) => usePop(T.poll - S6 + 10 + i * 5, 11));
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 160, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${m})`}}>
@@ -355,7 +356,7 @@ const Ask: React.FC = () => {
           </Title>
           <div style={{position: 'absolute', top: 920, left: 70, right: 70, display: 'flex', justifyContent: 'center', gap: 18}}>
             {opts.map((o, i) => {
-              const p = usePop(T.poll - S6 + 10 + i * 5, 11);
+              const p = optPops[i];
               return (
                 <div key={o} style={{transform: `scale(${p})`, padding: '22px 30px', borderRadius: 26, background: C.bg2, border: `3px solid ${C.accent}66`, fontSize: 52, fontWeight: 900}}>
                   {o}
