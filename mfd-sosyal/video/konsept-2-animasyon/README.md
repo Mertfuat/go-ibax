@@ -12,6 +12,8 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 
 ## Stil
 
+- Metin tonu: çarpıcı, merak uyandıran kancalar kullan ("Bitcoin sıfır dolar mı olacak?", "Dolar alan da kaybetti"). Soru formunda sert kanca serbest; video içinde soru dürüstçe cevaplanır, rakamlar doğru kalır, kesin yanlış iddia yok.
+
 - Dikey 1080x1920, 30-55 sn.
 - Koyu arka plan, hareketli ızgara; yeşil (#3ddc84), kırmızı (#ff5a5f), altın (#f5c451), mavi (#4da3ff) vurgular; Inter font.
 - Tekrar eden karakterler: Ayşe (yeşil) ve Mehmet (mavi).
