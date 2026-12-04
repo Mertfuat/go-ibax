@@ -35,5 +35,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | Warren Buffett anma (sakin ton) | `remotion/src/videos/Buffett.tsx` | `ornekler/buffett.mp4` |
 | Fon krizi ve likidite | `remotion/src/videos/FonKrizi.tsx` | `ornekler/fon-krizi.mp4` |
 | Asgari ücret TL/dolar/altın | `remotion/src/videos/AsgariUcret.tsx` | `ornekler/asgari-ucret.mp4` |
+| Bitcoin 50 bin altı ve döngüler | `remotion/src/videos/BitcoinDongu.tsx` | `ornekler/bitcoin-dongu.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).
