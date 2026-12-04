@@ -12,6 +12,8 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 
 ## Stil
 
+- **Tercih edilen stil (Aralık 2026'dan itibaren): görsel ağırlıklı, sinematik.** Pop-up etiket ve yazı kartı yerine illüstrasyon ve grafik; film greni, vinyet, ışık sızıntısı; bulanıklaşarak geçiş; ilerleme çubuğu yok; sade alt yazı (kutusuz, tek renk vurgu). "Yapay zekâ yapımı" görünen şablon hissinden kaçın. Referans: `remotion/src/videos/KuantumBitcoin.tsx`.
+
 - Metin tonu: çarpıcı, merak uyandıran kancalar kullan ("Bitcoin sıfır dolar mı olacak?", "Dolar alan da kaybetti"). Soru formunda sert kanca serbest; video içinde soru dürüstçe cevaplanır, rakamlar doğru kalır, kesin yanlış iddia yok.
 
 - Dikey 1080x1920, 30-55 sn.
@@ -38,5 +40,6 @@ Görseller, grafikler ve karakterler kodla üretiliyor; seslendirme ElevenLabs i
 | Fon krizi ve likidite | `remotion/src/videos/FonKrizi.tsx` | `ornekler/fon-krizi.mp4` |
 | Asgari ücret TL/dolar/altın | `remotion/src/videos/AsgariUcret.tsx` | `ornekler/asgari-ucret.mp4` |
 | Bitcoin 50 bin altı ve döngüler | `remotion/src/videos/BitcoinDongu.tsx` | `ornekler/bitcoin-dongu.mp4` |
+| Bitcoin sıfır mı? Kuantum (görsel stil) | `remotion/src/videos/KuantumBitcoin.tsx` | `ornekler/kuantum-bitcoin.mp4` |
 
 Araçlar: Remotion (`remotion/`), HyperFrames (`hyperframes/`).

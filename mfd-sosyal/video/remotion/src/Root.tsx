@@ -12,6 +12,7 @@ import {Buffett, BUFFETT_FRAMES} from './videos/Buffett';
 import {FonKrizi, FON_FRAMES} from './videos/FonKrizi';
 import {AsgariUcret, ASGARI_FRAMES} from './videos/AsgariUcret';
 import {BitcoinDongu, BTC_FRAMES} from './videos/BitcoinDongu';
+import {KuantumBitcoin, KUANTUM_FRAMES} from './videos/KuantumBitcoin';
 
 export const Root: React.FC = () => (
   <>
@@ -107,6 +108,14 @@ export const Root: React.FC = () => (
       id="BitcoinDongu"
       component={BitcoinDongu}
       durationInFrames={BTC_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="KuantumBitcoin"
+      component={KuantumBitcoin}
+      durationInFrames={KUANTUM_FRAMES}
       fps={30}
       width={1080}
       height={1920}
